@@ -1,0 +1,283 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+import { Mail, Instagram, Linkedin } from 'lucide-react'
+
+// callem - Portfolio (Single-file React component)
+// Estilo: inspirado en marioalcala.com -> portafolio muy visual, grid grande, hero con vídeo/image loop
+// Usa TailwindCSS + Framer Motion. Reemplaza las URLs y textos en la sección CONFIG.
+
+export default function CalleMPortfolio() {
+  // ===================== CONFIG - personaliza estos datos =====================
+  const NAME = 'callem'
+  const ROLE = 'Cámara • Realizador • Creador visual'
+  const EMAIL = 'tu-email@ejemplo.com'
+  const ACCENT = 'amber-400' // cambio fácil del color acento (tailwind)
+
+  // redes (pon tus enlaces reales)
+  const SOCIALS = {
+    instagram: 'https://instagram.com/tuusuario',
+    linkedin: 'https://linkedin.com/in/tuusuario'
+  }
+
+  // Proyectos: cada objeto tiene title, year, category, roleText y media (img o video)
+  // Sustituye las "PLACEHOLDER_*" por tus imágenes/links reales.
+  const PROJECTS = [
+    {
+      id: 'dreambeach',
+      title: 'Dreambeach Fest — Dreambeach 2024',
+      year: '2024',
+      category: 'Festivales / Música',
+      roleText: 'Cámara multicámara — Cobertura en directo. Artista destacado: Will Smith (still).',
+      media: { type: 'img', src: 'PLACEHOLDER_DREAMBEACH_IMG' }
+    },
+    {
+      id: 'disobey',
+      title: 'Disobey — París 15 (Málaga)',
+      year: '2024',
+      category: 'Conciertos',
+      roleText: 'Cámara / Edición rápida — Concierto en sala.',
+      media: { type: 'img', src: 'PLACEHOLDER_DISOBEY_IMG' }
+    },
+    {
+      id: 'infierno',
+      title: 'Infierno Festival — Salobreña 2025',
+      year: '2025',
+      category: 'Festivales',
+      roleText: 'Realizador / Dirección técnica por turnos en multicámara.',
+      media: { type: 'img', src: 'PLACEHOLDER_INFIERNO_IMG' }
+    },
+    {
+      id: 'pablochille',
+      title: 'Pablo Chill-E — Intro (videoclip)',
+      year: '2024',
+      category: 'Videoclip',
+      roleText: 'Cámara principal — Videoclip (estreno pendiente).',
+      media: { type: 'img', src: 'PLACEHOLDER_PABLO_IMG' }
+    },
+    {
+      id: 'moda',
+      title: 'Editorial moda — Blanes & Muso',
+      year: '2024',
+      category: 'Moda / Editorial',
+      roleText: 'Fotografía de moda — Dirección de arte y tratamiento cromático.',
+      media: { type: 'img', src: 'PLACEHOLDER_MODA_IMG' }
+    },
+    {
+      id: 'udpromo',
+      title: 'Promo UD Almería — Nueva equipación',
+      year: '2024',
+      category: 'Deporte / Promo',
+      roleText: 'Auxiliar de cámara y cámara en 3 promos institucionales.',
+      media: { type: 'img', src: 'PLACEHOLDER_UD_IMG' }
+    },
+    {
+      id: 'overwhelmed',
+      title: 'Overwhelmed — Festival de Málaga (Sección solidaria)',
+      year: '2024',
+      category: 'Cine / Cortometraje',
+      roleText: 'Corto presentado — footage y cobertura en TV local Málaga.',
+      media: { type: 'img', src: 'PLACEHOLDER_OVERWHELMED_IMG' }
+    },
+    {
+      id: 'berrido',
+      title: 'Berrido de los Silencios',
+      year: '2022',
+      category: 'Cine — Producción',
+      roleText: 'Auxiliar de producción / Community manager / 1º ayudante de dirección (Semana Santa 2024).',
+      media: { type: 'img', src: 'PLACEHOLDER_BERRIDO_IMG' }
+    }
+  ]
+
+  // ===================== UTIL COMPONENTS =====================
+  const Accent = ({ children }) => (
+    <span className={`text-${ACCENT} font-semibold`}>{children}</span>
+  )
+
+  // Small helper: format category labels
+  const CategoryPill = ({ text }) => (
+    <div className="inline-block px-3 py-1 rounded-full text-xs bg-black/60 text-white">{text}</div>
+  )
+
+  // ===================== RENDER =====================
+  return (
+    <div className="min-h-screen bg-white text-black antialiased font-sans">
+      {/* HEADER */}
+      <header className="fixed top-0 left-0 right-0 z-30 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-10 rounded-md bg-black text-white flex items-center justify-center font-bold">{NAME[0].toUpperCase()}</div>
+            <div>
+              <div className="text-sm text-gray-600">{ROLE}</div>
+              <div className="text-lg font-bold tracking-tight">{NAME}</div>
+            </div>
+          </div>
+
+          <nav className="flex items-center gap-4 text-sm">
+            <a href="#portfolio" className="hover:underline">Portafolio</a>
+            <a href="#about" className="hover:underline">Sobre mí</a>
+            <a href="#contact" className="hover:underline">Contacto</a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="pt-28">
+        {/* HERO: full-bleed visual (video loop preferred) */}
+        <section className="relative w-full h-screen overflow-hidden">
+          {/* background video or fallback image */}
+          <div className="absolute inset-0">
+            {/* Replace with a hosted mp4 or poster frame */}
+            <video
+              loop
+              muted
+              autoPlay
+              playsInline
+              className="w-full h-full object-cover brightness-75"
+              // src example: '/media/hero-loop.mp4'
+            >
+              {/* If user didn't upload a video, replace with image */}
+              <source src={"PLACEHOLDER_HERO_VIDEO_OR_IMG"} type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          </div>
+
+          <div className="relative z-10 max-w-6xl mx-auto px-6 h-full flex items-center">
+            <div className="text-white max-w-3xl">
+              <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-5xl md:text-7xl font-extrabold leading-tight">
+                {NAME}
+              </motion.h1>
+              <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-4 text-xl md:text-2xl text-white/90">
+                <Accent>{ROLE}</Accent> — Cámara, dirección y creación visual en música, moda y cine.
+              </motion.p>
+
+              <div className="mt-6 flex gap-4">
+                <a href="#portfolio" className={`inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white/10 border border-white/20 text-white text-sm`}>Ver portfolio</a>
+                <a href={`mailto:${EMAIL}`} className={`inline-flex items-center gap-2 px-5 py-3 rounded-md bg-${ACCENT}/10 text-${ACCENT} border border-${ACCENT}/20 text-sm`}>Contactar</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/80 text-xs">Scroll ↓</div>
+        </section>
+
+        {/* PORTFOLIO GRID: grande y visual */}
+        <section id="portfolio" className="max-w-7xl mx-auto px-6 py-16">
+          <h2 className="text-3xl font-bold mb-8">Portafolio</h2>
+
+          {/* Masonry-like grid: large items, pairings */}
+          <div className="grid grid-cols-12 gap-6">
+            {PROJECTS.map((p, i) => {
+              // layout: vary the col-span for visual rhythm
+              const colSpan = i % 6 === 0 ? 'col-span-12 md:col-span-6 lg:col-span-8' : (i % 3 === 0 ? 'col-span-12 md:col-span-6 lg:col-span-4' : 'col-span-12 md:col-span-6 lg:col-span-4')
+              return (
+                <motion.article key={p.id} className={`${colSpan} group rounded-xl overflow-hidden shadow-lg`} whileHover={{ scale: 1.01 }}>
+                  <a href={`#project-${p.id}`} className="block">
+                    {p.media.type === 'video' ? (
+                      <video src={p.media.src} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" muted loop playsInline />
+                    ) : (
+                      <img src={p.media.src} alt={p.title} className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    )}
+
+                    <div className="p-4 bg-white">
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <div className="text-lg font-semibold">{p.title}</div>
+                          <div className="text-sm text-gray-500 mt-1">{p.category} • {p.year}</div>
+                        </div>
+                        <div className="text-right">
+                          <CategoryPill text={p.roleText.split(' — ')[0]} />
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </motion.article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* PROJECT DETAIL (simple anchors that scroll to) */}
+        <section className="max-w-5xl mx-auto px-6 py-12">
+          {PROJECTS.map(p => (
+            <article id={`project-${p.id}`} key={p.id} className="mb-12">
+              <h3 className="text-2xl font-semibold mb-2">{p.title} <span className="text-gray-500 text-sm">• {p.year}</span></h3>
+              <div className="flex flex-col md:flex-row gap-6">
+                <div className="md:flex-1 rounded-lg overflow-hidden shadow-md">
+                  {p.media.type === 'video' ? (
+                    <video src={p.media.src} controls className="w-full h-96 object-contain" />
+                  ) : (
+                    <img src={p.media.src} alt={p.title} className="w-full h-96 object-cover" />
+                  )}
+                </div>
+                <div className="md:w-2/5">
+                  <div className="text-gray-700 leading-relaxed">
+                    <p className="mb-3"><strong>Rol:</strong> {p.roleText}</p>
+                    <p className="mb-3"><strong>Categoría:</strong> {p.category}</p>
+                    <p className="mb-3"><strong>Notas:</strong> Aquí puedes añadir contexto: equipo usado, cámaras, retos del rodaje, artistas o cliente (ej: UD Almería / Kooda TV / Festival X).</p>
+
+                    <div className="mt-6">
+                      <a href={`mailto:${EMAIL}`} className={`inline-block px-4 py-2 rounded-md bg-${ACCENT}/10 text-${ACCENT} border border-${ACCENT}/20`}>Contactar para este proyecto</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="max-w-4xl mx-auto px-6 py-12">
+          <h2 className="text-2xl font-bold mb-4">Sobre mí</h2>
+          <div className="flex flex-col md:flex-row gap-6 items-center">
+            <div className="w-40 h-40 rounded-lg overflow-hidden bg-gray-200">
+              <img src={'PLACEHOLDER_PROFILE_IMG'} alt="callem" className="w-full h-full object-cover" />
+            </div>
+            <div>
+              <p className="text-gray-700 leading-relaxed mb-4">Soy estudiante del último año en la UMA y creador visual con experiencia en conciertos, festivales, moda y cine. He colaborado en promos para UD Almería, producido visuales para fiestas locales (Hello Peachy, lacoupe777) y trabajado en proyectos de cine como <em>Berrido de los silencios</em> y el corto <em>Overwhelmed</em> (Festival de Málaga, sección solidaria).</p>
+
+              <ul className="text-sm text-gray-600 space-y-1">
+                <li>— Cámara y realización en festivales: Dreambeach, Infierno (Salobreña), Salinas y Solazo (Almería).</li>
+                <li>— Videoclips y promos: Pablo Chill-E, UD Almería (3 promos), Kooda TV.</li>
+                <li>— Fotografía de moda: Blanes & Muso.</li>
+                <li>— Producción de cine: auxiliar de producción, community manager y 1º ayudante de dirección.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="max-w-6xl mx-auto px-6 py-16 bg-black text-white rounded-t-xl">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-2xl font-bold">Contacta</h3>
+              <p className="text-gray-300 mt-2">¿Disponibilidad, presupuesto o colaboración? Escríbeme:</p>
+              <a href={`mailto:${EMAIL}`} className="mt-4 inline-block px-5 py-3 rounded-md bg-white text-black">{EMAIL}</a>
+            </div>
+
+            <div className="flex flex-col items-start">
+              <div className="text-sm text-gray-300">Sígueme</div>
+              <div className="mt-3 flex gap-3">
+                <a href={SOCIALS.instagram} target="_blank" rel="noreferrer" className="text-white text-sm border border-white/10 px-3 py-2 rounded-md inline-flex items-center gap-2"><Instagram size={14}/> Instagram</a>
+                <a href={SOCIALS.linkedin} target="_blank" rel="noreferrer" className="text-white text-sm border border-white/10 px-3 py-2 rounded-md inline-flex items-center gap-2"><Linkedin size={14}/> LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-xs text-gray-400">© {new Date().getFullYear()} {NAME} — Portfolio profesional.</div>
+        </section>
+
+      </main>
+    </div>
+  )
+}
+
+/*
+  --- DEPLOYMENT / USAGE NOTES ---
+  1) Este componente es un archivo React. Para usarlo copia el contenido en un proyecto React (Create React App) o Next.js.
+  2) Instala Tailwind CSS y Framer Motion. Ejemplos rápidos:
+     - npm init next-app@latest my-portfolio
+     - instalar tailwind según docs (tailwindcss.com/docs/guides/nextjs)
+     - npm i framer-motion lucide-react
+  3) Sustituye todas las cadenas PLACEHOLDER_* por tus imágenes/urls reales.
+  4) Subir a GitHub y hacer deploy en Vercel (conectar repo -> Deploy).
+  5) Si quieres, te puedo dejar el repo listo y guiarte paso a paso para conectar a Vercel.
+*/
